@@ -1,3 +1,4 @@
+#package class to store package information
 class Package:
 
     def __init__(self, name, weight):
