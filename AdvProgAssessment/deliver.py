@@ -1,3 +1,4 @@
+#Delivery class to store deliveries
 class Delivery:
 
     def __init__(self, destination):
