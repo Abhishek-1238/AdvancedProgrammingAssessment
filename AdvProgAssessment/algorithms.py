@@ -1,3 +1,4 @@
+#Bubble sort algorithm
 def bubble_sort(routes):
 
     n = len(routes)
@@ -13,6 +14,7 @@ def bubble_sort(routes):
     return routes
 
 
+#Linear search
 def linear_search(routes, target):
 
     for route in routes:
@@ -23,6 +25,7 @@ def linear_search(routes, target):
     return None
 
 
+#Recursive count
 def recursive_count(graph, node, visited=None):
 
     if visited is None:
