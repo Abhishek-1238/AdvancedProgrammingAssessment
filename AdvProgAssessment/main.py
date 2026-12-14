@@ -27,7 +27,17 @@ planner.add_delivery("Priority Parcel A", True)
 planner.add_delivery("Priority Parcel B", True)
 
 planner.process_delivery()
+planner.process_delivery()
+planner.process_delivery()
+planner.process_delivery()
 
-planner.save_routes("routes.json")
 
-# end of improvement
+planner.save_routes("routesV2.json")
+
+
+#Importing the saved file into a new planner
+restored = RoutePlanner()
+
+if restored.load_routes("routes.json"):
+    print("Routes imported:")
+    restored.display_network()
