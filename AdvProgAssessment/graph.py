@@ -1,3 +1,4 @@
+#Graph class to make routes
 class Graph:
 
     def __init__(self):
@@ -18,6 +19,7 @@ class Graph:
         for node in self.edges:
             print(node, self.edges[node])
 
+    #Defining depth first search to find efficient routes
     def dfs(self, start):
 
         visited = set()
