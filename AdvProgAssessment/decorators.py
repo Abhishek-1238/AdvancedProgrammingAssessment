@@ -1,6 +1,7 @@
+#Importing time library
 import time
 
-
+#Adding time decorator
 def timer(function):
 
     def wrapper(*args, **kwargs):
