@@ -1,3 +1,4 @@
+#Adding datastructure queue to store packages
 class DeliveryQueue:
 
     def __init__(self):
@@ -16,6 +17,7 @@ class DeliveryQueue:
         return self.items.pop(0)
 
 
+#Adding data structure stack to remove recently added items
 class UndoStack:
 
     def __init__(self):
