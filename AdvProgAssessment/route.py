@@ -1,6 +1,6 @@
 from graph import Graph
 from datastructures import DeliveryQueue
-from storage import save_json
+from storage import save_json, load_json 
 
 #Route class to start making deliver routes
 class RoutePlanner:
@@ -52,4 +52,51 @@ class RoutePlanner:
     #saving routes in json file
     def save_routes(self, filename):
 
-        save_json(filename, self.graph.edges)
+        routes = []
+
+        for start, neighbours in self.graph.edges.items():
+            for end, distance in neighbours:
+                routes.append({"from": start, "to": end, "distance": distance})
+
+        data = {"version": 1,
+                "locations": list(self.graph.edges),
+                "routes": routes}
+
+        save_json(filename, data)
+
+    #loading routes: the current network only changes if the whole file is valid
+    def load_routes(self, filename):
+
+        try:
+            data = load_json(filename)
+            loaded = RoutePlanner()
+
+            if "version" in data:
+                if data["version"] != 1:
+                    raise ValueError("Unsupported file version")
+                locations = data["locations"]
+                routes = [(r["from"], r["to"], r["distance"])
+                          for r in data["routes"]]
+            else:
+                #files saved by the original system
+                locations = list(data)
+                routes = [(start, end, distance)
+                          for start, neighbours in data.items()
+                          for end, distance in neighbours]
+
+            if not isinstance(locations, list):
+                raise ValueError("Locations must be a list")
+
+            for location in locations:
+                loaded.add_location(location)
+
+            for start, end, distance in routes:
+                loaded.add_route(start, end, distance)
+
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            print("Could not load routes:", error)
+            return False
+
+        self.graph = loaded.graph
+        self.locations = loaded.locations
+        return True
