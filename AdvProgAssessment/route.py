@@ -2,13 +2,14 @@ from graph import Graph
 from datastructures import DeliveryQueue
 from storage import save_json
 
-
+#Route class to start making deliver routes
 class RoutePlanner:
 
     def __init__(self):
 
         self.graph = Graph()
         self.queue = DeliveryQueue()
+        self.priority_queue = DeliveryQueue()
         self.locations = []
 
     def add_location(self, location):
@@ -24,17 +25,31 @@ class RoutePlanner:
 
         self.graph.display()
 
-    def add_delivery(self, package):
+    def add_delivery(self, package, priority= False):
+        if priority:
+            self.priority_queue.enqueue(package)
+            print(package, "added as PRIORITY delivery")
+        else:
+            self.queue.enqueue(package)
+            print(package, "added as NORMAL delivery")
 
-        self.queue.enqueue(package)
 
+#added priority packages
     def process_delivery(self):
 
-        package = self.queue.dequeue()
+        if self.priority_queue.items:
+            package = self.priority_queue.dequeue()
+            print("Delivering PRIORITY:", package)
 
-        if package:
-            print("Delivering", package)
+        elif self.queue.items:
+            package = self.queue.dequeue()
+            print("Delivering NORMAL:", package)
 
+        else:
+            print("No deliveries available.")
+
+
+    #saving routes in json file
     def save_routes(self, filename):
 
         save_json(filename, self.graph.edges)
